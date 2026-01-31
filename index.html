@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顔合わせ食事会のご案内 | 河村家・宮本家</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2D5A45;
+            --primary-light: #3D7A5A;
+            --accent-color: #8FB996;
+            --accent-gold: #C9A86C;
+            --bg-color: #F5F9F7;
+            --text-color: #2D3D35;
+            --card-bg: #FFFFFF;
+            --border-color: #D4E5DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1A3D2E 0%, #2D5A45 40%, #3D7A5A 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: var(--bg-color);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.2em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            letter-spacing: 0.1em;
+        }
+
+        .hero .family-names {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.2em;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero .date-highlight {
+            display: inline-block;
+            background: rgba(201, 168, 108, 0.3);
+            padding: 15px 40px;
+            border-radius: 50px;
+            margin-top: 25px;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.15em;
+            border: 1px solid rgba(201, 168, 108, 0.5);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(45, 90, 69, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .icon {
+            font-size: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 15px;
+            align-items: start;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            font-size: 1rem;
+        }
+
+        .info-value a {
+            color: var(--primary-color);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent-color);
+        }
+
+        .info-value a:hover {
+            color: var(--primary-light);
+        }
+
+        .venue-name {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .venue-genre {
+            font-size: 0.9rem;
+            color: #6B8F7A;
+            margin-bottom: 15px;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            margin-right: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .map-link:hover {
+            background: var(--primary-light);
+        }
+
+        .website-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--primary-color);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary-color);
+        }
+
+        .website-link:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .schedule-list {
+            list-style: none;
+        }
+
+        .schedule-list li {
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            gap: 20px;
+        }
+
+        .schedule-list li:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-time {
+            font-weight: 500;
+            color: var(--primary-color);
+            min-width: 80px;
+        }
+
+        .dress-code {
+            background: linear-gradient(135deg, #f0f7f3 0%, #fff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .dress-code-title {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .note-box {
+            background: #F0F7F3;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .note-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-box.highlight {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+            border: 1px solid #A5D6A7;
+        }
+
+        /* 参加者セクション */
+        .participants-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .family-group {
+            background: linear-gradient(135deg, #f8faf9 0%, #fff 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .family-group h3 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .family-group ul {
+            list-style: none;
+        }
+
+        .family-group li {
+            padding: 8px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-name {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .member-reading {
+            font-size: 0.8rem;
+            color: #6B8F7A;
+        }
+
+        .member-role {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        /* Day 2 セクション */
+        .day2-section {
+            background: linear-gradient(135deg, #FFFDE7 0%, #FFF8E1 100%);
+            border: 1px solid #FFE082;
+        }
+
+        .day2-section .section-title {
+            border-bottom-color: #FFD54F;
+        }
+
+        .usj-banner {
+            background: linear-gradient(135deg, #1A237E 0%, #283593 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .usj-banner h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .usj-banner p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* ホテル設備リスト */
+        .facility-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .facility-item {
+            background: var(--bg-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6B8F7A;
+            font-size: 0.9rem;
+        }
+
+        .footer .names {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Decorative elements */
+        .decoration {
+            text-align: center;
+            margin: 30px 0;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            letter-spacing: 1em;
+        }
+
+        /* Day badge */
+        .day-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .day-badge.day2 {
+            background: #F57C00;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero .date-highlight {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .info-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .schedule-list li {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .participants-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-link, .website-link {
+                display: flex;
+                justify-content: center;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>顔合わせ食事会のご案内</h1>
+            <p class="subtitle">両家ご家族の親睦を深める大切なひとときに<br>皆さまのご参加を心よりお待ちしております</p>
+            <div class="family-names">河村家 ・ 宮本家</div>
+            <br>
+            <div class="date-highlight">2026年2月21日（土）〜 22日（日）</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="decoration">✿ ✿ ✿</div>
+
+        <!-- 参加者 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">👨‍👩‍👧‍👦</span>ご参加の皆さま</h2>
+            <div class="participants-grid">
+                <div class="family-group">
+                    <h3>河村家</h3>
+                    <ul>
+                        <li>
+                            <span><span class="member-role">母</span><span class="member-name">河村 聡子</span></span>
+                            <span class="member-reading">かわむら さとこ</span>
+                        </li>
+                        <li>
+                            <span><span class="member-role">長男</span><span class="member-name">河村 曹司</span></span>
+                            <span class="member-reading">かわむら そうじ</span>
+                        </li>
+                        <li>
+                            <span><span class="member-role">三男</span><span class="member-name">河村 和志</span></span>
+                            <span class="member-reading">かわむら かずし</span>
+                        </li>
+                        <li>
+                            <span><span class="member-role">四男</span><span class="member-name">河村 玲治</span></span>
+                            <span class="member-reading">かわむら れいじ</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="family-group">
+                    <h3>宮本家</h3>
+                    <ul>
+                        <li>
+                            <span><span class="member-role">父</span><span class="member-name">宮本 克彦</span></span>
+                            <span class="member-reading">みやもと かつひこ</span>
+                        </li>
+                        <li>
+                            <span><span class="member-role">母</span><span class="member-name">宮本 典子</span></span>
+                            <span class="member-reading">みやもと のりこ</span>
+                        </li>
+                        <li>
+                            <span><span class="member-role">次女</span><span class="member-name">宮本 茉奈</span></span>
+                            <span class="member-reading">みやもと まな</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 天気予報 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">🌤️</span>天気予報</h2>
+            <p>当日の大阪の天気予報は、以下のリンクからご確認ください。</p>
+            <div style="margin-top: 20px;">
+                <a href="https://tenki.jp/forecast/6/30/6200/27100/10days.html" target="_blank" class="map-link">
+                    ☀️ tenki.jp 大阪市の天気
+                </a>
+                <a href="https://weathernews.jp/onebox/tenki/osaka/" target="_blank" class="website-link">
+                    🌈 ウェザーニュース
+                </a>
+            </div>
+            <div class="note-box" style="margin-top: 20px;">
+                <h4>💡 2月の大阪の気候</h4>
+                <p>2月の大阪は平均最高気温10℃前後、最低気温2℃前後です。防寒対策をしてお越しください。</p>
+            </div>
+        </section>
+
+        <!-- DAY 1: 食事会 -->
+        <section class="section">
+            <span class="day-badge">DAY 1</span>
+            <h2 class="section-title"><span class="icon">📅</span>2月21日（土）食事会</h2>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">日付</span>
+                    <span class="info-value">2026年2月21日（土）</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">時間</span>
+                    <span class="info-value">17:30 集合・開始（約2時間半を予定）</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 会場 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">🏮</span>食事会会場</h2>
+            <div class="venue-name">三ツ寺筋 秀月</div>
+            <div class="venue-genre">懐石・会席料理 ｜ 創業50年の老舗</div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">住所</span>
+                    <span class="info-value">大阪府大阪市中央区宗右衛門町5-33</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">アクセス</span>
+                    <span class="info-value">
+                        地下鉄心斎橋駅より徒歩5分<br>
+                        地下鉄なんば駅より徒歩10分<br>
+                        地下鉄日本橋駅より徒歩10分
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">電話番号</span>
+                    <span class="info-value">06-6211-1236</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">個室</span>
+                    <span class="info-value">完全個室をご用意しております</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=大阪府大阪市中央区宗右衛門町5-33" target="_blank" class="map-link">
+                    📍 Google Mapで見る
+                </a>
+                <a href="https://restaurant.ikyu.com/105554" target="_blank" class="website-link">
+                    🌐 お店の詳細
+                </a>
+            </div>
+
+            <div class="note-box">
+                <h4>💡 お店について</h4>
+                <p>店主が厳選した新鮮な鮮魚を使用した、本格的な懐石料理をお楽しみいただけます。</p>
+            </div>
+        </section>
+
+        <!-- 当日の流れ -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">⏰</span>当日の流れ（予定）</h2>
+            <ul class="schedule-list">
+                <li>
+                    <span class="schedule-time">17:30</span>
+                    <span>お店集合・食事会開始</span>
+                </li>
+                <li>
+                    <span class="schedule-time">20:00頃</span>
+                    <span>お開き</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 宿泊 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">🏨</span>宿泊ホテル</h2>
+            <div class="venue-name">アパホテル＆リゾート〈大阪なんば駅前タワー〉</div>
+            <div class="venue-genre">2024年12月開業 ｜ 西日本最大級 全2,055室</div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">住所</span>
+                    <span class="info-value">大阪府大阪市浪速区湊町1丁目</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">アクセス</span>
+                    <span class="info-value">
+                        JR「難波駅」東出入口より徒歩1分<br>
+                        阪神・近鉄「大阪難波駅」西改札より徒歩2分<br>
+                        大阪メトロなんば駅（30番出口）より徒歩2分
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">チェックイン</span>
+                    <span class="info-value"><strong>15:00以降</strong></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">チェックアウト</span>
+                    <span class="info-value">10:00まで</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">電話番号</span>
+                    <span class="info-value">0570-010-711</span>
+                </div>
+            </div>
+
+            <div class="facility-list">
+                <span class="facility-item">♨️ 大浴殿・露天風呂</span>
+                <span class="facility-item">🏊 展望プール</span>
+                <span class="facility-item">🍽️ 展望レストラン</span>
+                <span class="facility-item">💪 フィットネスジム</span>
+                <span class="facility-item">🏪 コンビニ</span>
+                <span class="facility-item">☕ カフェ</span>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=アパホテル大阪なんば駅前タワー" target="_blank" class="map-link">
+                    📍 Google Mapで見る
+                </a>
+                <a href="https://www.apahotel.com/resort/osaka-namba-ekimae-tower/" target="_blank" class="website-link">
+                    🌐 ホテル公式サイト
+                </a>
+            </div>
+
+            <div class="note-box highlight">
+                <h4>✨ ホテルの特徴</h4>
+                <p>地上40階建ての超高層タワーホテルです。最上階からの眺望をお楽しみいただけます。大浴殿やサウナ、露天風呂でゆっくりお寛ぎください。</p>
+            </div>
+
+            <div class="note-box" style="margin-top: 20px;">
+                <h4>🚶 ホテルから食事会会場への移動</h4>
+                <p>
+                    <strong>徒歩約15分</strong>（約1.2km）<br>
+                    ホテル → 道頓堀方面へ北上 → 宗右衛門町（三ツ寺筋 秀月）
+                </p>
+                <div style="margin-top: 15px;">
+                    <a href="https://www.google.com/maps/dir/アパホテル大阪なんば駅前タワー/大阪府大阪市中央区宗右衛門町5-33" target="_blank" class="website-link" style="margin-top: 0;">
+                        🗺️ 徒歩ルートを見る
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 2: USJ -->
+        <section class="section day2-section">
+            <span class="day-badge day2">DAY 2</span>
+            <h2 class="section-title"><span class="icon">🎢</span>2月22日（日）USJ</h2>
+
+            <div class="usj-banner">
+                <h3>🎬 ユニバーサル・スタジオ・ジャパン</h3>
+                <p>チケットはこちらでご用意しております</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">住所</span>
+                    <span class="info-value">大阪府大阪市此花区桜島2丁目1-33</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">最寄り駅</span>
+                    <span class="info-value">JRゆめ咲線「ユニバーサルシティ駅」徒歩5分</span>
+                </div>
+            </div>
+
+            <div class="note-box" style="margin-top: 20px; background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%); border: 1px solid #90CAF9;">
+                <h4>🚃 ホテルからUSJへの行き方</h4>
+
+                <!-- ルート1: 阪神なんば線（最短） -->
+                <div style="background: white; border-radius: 10px; padding: 15px; margin-bottom: 15px; border-left: 4px solid #F57C00;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <span style="background: #F57C00; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold;">おすすめ・最短</span>
+                        <span style="font-weight: bold; color: #E65100;">阪神なんば線ルート</span>
+                    </div>
+                    <p style="margin-bottom: 10px; font-size: 0.95rem;">
+                        <strong>大阪難波駅</strong> <span style="color: #F57C00;">→ 阪神なんば線 →</span> <strong>西九条駅</strong> <span style="color: #1565C0;">→ JRゆめ咲線 →</span> <strong>ユニバーサルシティ駅</strong>
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div style="text-align: center; padding: 8px; background: #FFF3E0; border-radius: 6px;">
+                            <div style="font-size: 0.75rem; color: #666;">所要時間</div>
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #E65100;">約20分</div>
+                        </div>
+                        <div style="text-align: center; padding: 8px; background: #FFF3E0; border-radius: 6px;">
+                            <div style="font-size: 0.75rem; color: #666;">乗り換え</div>
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #E65100;">1回</div>
+                        </div>
+                        <div style="text-align: center; padding: 8px; background: #FFF3E0; border-radius: 6px;">
+                            <div style="font-size: 0.75rem; color: #666;">片道運賃</div>
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #E65100;">400円/人</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #888; margin-top: 8px;">阪神220円 + JR180円 ｜ホテルから大阪難波駅まで徒歩2分</p>
+                </div>
+
+                <!-- ルート2: JRのみ（最安） -->
+                <div style="background: white; border-radius: 10px; padding: 15px; border-left: 4px solid #1565C0;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <span style="background: #1565C0; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold;">最安</span>
+                        <span style="font-weight: bold; color: #1565C0;">JRルート</span>
+                    </div>
+                    <p style="margin-bottom: 10px; font-size: 0.95rem;">
+                        <strong>JR難波駅</strong> → 新今宮駅 → 西九条駅 → <strong>ユニバーサルシティ駅</strong>
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div style="text-align: center; padding: 8px; background: #E3F2FD; border-radius: 6px;">
+                            <div style="font-size: 0.75rem; color: #666;">所要時間</div>
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #1565C0;">約30分</div>
+                        </div>
+                        <div style="text-align: center; padding: 8px; background: #E3F2FD; border-radius: 6px;">
+                            <div style="font-size: 0.75rem; color: #666;">乗り換え</div>
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #1565C0;">2回</div>
+                        </div>
+                        <div style="text-align: center; padding: 8px; background: #E3F2FD; border-radius: 6px;">
+                            <div style="font-size: 0.75rem; color: #666;">片道運賃</div>
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #1565C0;">190円/人</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #888; margin-top: 8px;">JRのみ ｜ホテルからJR難波駅まで徒歩1分</p>
+                </div>
+
+                <p style="font-size: 0.85rem; color: #555; margin-top: 15px;">
+                    ※ユニバーサルシティ駅からUSJまで徒歩5分
+                </p>
+                <div style="margin-top: 15px;">
+                    <a href="https://www.google.com/maps/dir/アパホテル大阪なんば駅前タワー/ユニバーサル・スタジオ・ジャパン" target="_blank" class="website-link" style="margin-top: 0; border-color: #1565C0; color: #1565C0;">
+                        🗺️ ルートを見る
+                    </a>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=ユニバーサルスタジオジャパン" target="_blank" class="map-link">
+                    📍 Google Mapで見る
+                </a>
+                <a href="https://www.usj.co.jp/web/ja/jp" target="_blank" class="website-link">
+                    🌐 USJ公式サイト
+                </a>
+            </div>
+
+            <div class="note-box">
+                <h4>🎟️ チケットについて</h4>
+                <p>皆さまの入場チケットはこちらでご用意済みです。当日はそのままご入場いただけます。</p>
+            </div>
+        </section>
+
+        <!-- 服装 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">👔</span>服装について</h2>
+            <div class="dress-code">
+                <div class="dress-code-title">ドレスコード：自由</div>
+                <p>特に指定はございません。リラックスしてお越しください。<br>
+                ただし、お座敷での食事となりますので、脱ぎ履きしやすい靴でお越しいただくと便利です。</p>
+            </div>
+            <div class="note-box" style="margin-top: 20px;">
+                <h4>👟 翌日のUSJについて</h4>
+                <p>2日目は終日パークを歩きますので、歩きやすい服装・靴をご準備ください。2月の大阪は寒いため、防寒対策もお忘れなく。</p>
+            </div>
+        </section>
+
+        <!-- 備考 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">📝</span>その他ご案内</h2>
+            <ul style="list-style: disc inside; line-height: 2.2;">
+                <li>アレルギーや苦手な食材がございましたら、事前にチャットでお知らせください</li>
+                <li>ご不明な点がございましたら、お気軽にチャットでご連絡ください</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="decoration" style="margin-bottom: 20px;">✿ ✿ ✿</div>
+        <p class="names">河村家・宮本家</p>
+        <p>皆さまにお会いできることを楽しみにしております</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ライオンサイコロ</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+        height: 100%;
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+        color: #2b2b2b;
+        overflow: hidden;
+    }
+
+    body {
+        background: #1c2230;
+    }
+
+    /* ===== 画面共通 ===== */
+    .screen {
+        position: fixed;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+    }
+    .screen.active {
+        display: flex;
+        animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    .btn {
+        cursor: pointer;
+        border: none;
+        border-radius: 999px;
+        padding: 16px 40px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #ff9f1c, #ff6b35);
+        box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        transition: transform 0.1s ease, box-shadow 0.2s ease;
+        letter-spacing: 0.05em;
+    }
+    .btn:active {
+        transform: scale(0.95);
+        box-shadow: 0 4px 10px rgba(255, 107, 53, 0.4);
+    }
+    .btn.secondary {
+        background: rgba(255,255,255,0.92);
+        color: #d6532a;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    /* ===== 1. タイトル画面 ===== */
+    #titleScreen {
+        background: radial-gradient(circle at 50% 30%, #2f3b54, #161b27);
+        color: #fff;
+    }
+    .lion {
+        font-size: 5rem;
+        line-height: 1;
+        margin-bottom: 12px;
+        filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4));
+        animation: bob 2.5s ease-in-out infinite;
+    }
+    @keyframes bob {
+        0%,100% { transform: translateY(0) rotate(-2deg); }
+        50%     { transform: translateY(-12px) rotate(2deg); }
+    }
+    .title-text {
+        font-size: 2.4rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+        background: linear-gradient(90deg, #ffd166, #ff9f1c, #ffd166);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .title-sub {
+        font-size: 0.95rem;
+        color: #b9c2d6;
+        margin-bottom: 48px;
+    }
+
+    /* ===== 2. 登録画面 ===== */
+    #registerScreen {
+        background: linear-gradient(160deg, #f5f7fb, #e7ecf5);
+        justify-content: flex-start;
+        padding-top: 40px;
+        overflow-y: auto;
+    }
+    .reg-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+        color: #2b2b2b;
+    }
+    .reg-desc {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-bottom: 24px;
+    }
+    .count-label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #444;
+        margin-bottom: 10px;
+    }
+    .count-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 26px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .count-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        border: 2px solid #cbd5e1;
+        background: #fff;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    .count-btn.selected {
+        background: #ff6b35;
+        border-color: #ff6b35;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(255,107,53,0.4);
+    }
+    .inputs {
+        width: 100%;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+    .input-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 10px 14px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .swatch {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6);
+    }
+    .input-row input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+        background: transparent;
+        min-width: 0;
+    }
+    .char-count {
+        font-size: 0.75rem;
+        color: #9ca3af;
+        flex-shrink: 0;
+        width: 42px;
+        text-align: right;
+    }
+    .error-msg {
+        color: #e11d48;
+        font-size: 0.85rem;
+        min-height: 1.2em;
+        margin-bottom: 12px;
+    }
+
+    /* ===== 3. サイコロ画面 ===== */
+    #diceScreen {
+        background: radial-gradient(circle at 50% 40%, #34405c, #11151f);
+        justify-content: center;
+    }
+    .dice-hint {
+        position: absolute;
+        bottom: 36px;
+        color: #cdd5e6;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+        0%,100% { opacity: 0.45; }
+        50%     { opacity: 1; }
+    }
+    .dice-hint.rolling { visibility: hidden; }
+
+    .legend {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: rgba(255,255,255,0.92);
+        border-radius: 14px;
+        padding: 10px 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+        max-width: 46vw;
+        text-align: left;
+    }
+    .legend-title {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #6b7280;
+        margin-bottom: 6px;
+        letter-spacing: 0.05em;
+    }
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+    }
+    .legend-item:last-child { margin-bottom: 0; }
+    .legend-swatch {
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
+        flex-shrink: 0;
+    }
+    .legend-text {
+        font-size: 0.8rem;
+        color: #2b2b2b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 32vw;
+    }
+
+    /* 3D サイコロ */
+    .stage {
+        perspective: 1000px;
+        width: 200px;
+        height: 200px;
+    }
+    .cube {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transform: rotateX(-20deg) rotateY(-20deg);
+    }
+    .cube.rolling {
+        animation: shake 0.4s ease-in-out infinite;
+    }
+    @keyframes shake {
+        0%,100% { margin-top: 0; }
+        50%     { margin-top: -10px; }
+    }
+    .face {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #fff;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+        box-shadow: inset 0 0 0 4px rgba(255,255,255,0.25), inset 0 0 40px rgba(0,0,0,0.25);
+        overflow: hidden;
+        word-break: break-word;
+        line-height: 1.25;
+        backface-visibility: hidden;
+    }
+    .face .face-label {
+        max-height: 100%;
+        overflow: hidden;
+    }
+    /* 200px cube => translateZ 100px */
+    .f-front  { transform: rotateY(0deg)    translateZ(100px); }
+    .f-back   { transform: rotateY(180deg)  translateZ(100px); }
+    .f-right  { transform: rotateY(90deg)   translateZ(100px); }
+    .f-left   { transform: rotateY(-90deg)  translateZ(100px); }
+    .f-top    { transform: rotateX(90deg)   translateZ(100px); }
+    .f-bottom { transform: rotateX(-90deg)  translateZ(100px); }
+
+    /* ===== 4. 結果画面 ===== */
+    #resultScreen {
+        transition: background-color 0.5s ease;
+    }
+    .result-label {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: rgba(255,255,255,0.9);
+        letter-spacing: 0.15em;
+        margin-bottom: 18px;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .result-text {
+        font-size: clamp(2rem, 11vw, 4.5rem);
+        font-weight: 900;
+        color: #fff;
+        text-shadow: 0 4px 16px rgba(0,0,0,0.35);
+        word-break: break-word;
+        line-height: 1.2;
+        max-width: 90vw;
+        animation: popIn 0.5s cubic-bezier(0.18, 1.5, 0.5, 1);
+    }
+    @keyframes popIn {
+        from { transform: scale(0.3); opacity: 0; }
+        to   { transform: scale(1); opacity: 1; }
+    }
+    .result-again {
+        position: absolute;
+        bottom: 56px;
+    }
+</style>
+</head>
+<body>
+
+<!-- 1. タイトル画面 -->
+<section id="titleScreen" class="screen active">
+    <div class="lion">🦁</div>
+    <h1 class="title-text">ライオンサイコロ</h1>
+    <p class="title-sub">あなただけのサイコロを作ろう</p>
+    <button class="btn" onclick="goRegister()">スタート</button>
+</section>
+
+<!-- 2. 文字登録画面 -->
+<section id="registerScreen" class="screen">
+    <h2 class="reg-title">文字を登録</h2>
+    <p class="reg-desc">サイコロの面に表示する文字を登録します（各20文字以内）</p>
+
+    <div class="count-label">面の数を選んでください</div>
+    <div class="count-row" id="countRow"></div>
+
+    <div class="inputs" id="inputs"></div>
+
+    <div class="error-msg" id="regError"></div>
+    <button class="btn" onclick="goDice()">サイコロを作る</button>
+</section>
+
+<!-- 3. サイコロ画面 -->
+<section id="diceScreen" class="screen">
+    <div class="legend" id="legend"></div>
+    <div class="stage">
+        <div class="cube" id="cube">
+            <div class="face f-front"></div>
+            <div class="face f-back"></div>
+            <div class="face f-right"></div>
+            <div class="face f-left"></div>
+            <div class="face f-top"></div>
+            <div class="face f-bottom"></div>
+        </div>
+    </div>
+    <div class="dice-hint" id="diceHint">タップして転がす</div>
+</section>
+
+<!-- 4. 結果発表画面 -->
+<section id="resultScreen" class="screen">
+    <div class="result-label">けっか</div>
+    <div class="result-text" id="resultText"></div>
+    <button class="btn secondary result-again" onclick="rollAgain()">もう一回</button>
+</section>
+
+<script>
+    // 6色のパレット（各面で色が違う）
+    const COLORS = [
+        "#e63946", // 赤
+        "#f4a261", // オレンジ
+        "#2a9d8f", // 緑
+        "#457b9d", // 青
+        "#9b5de5", // 紫
+        "#e8c547"  // 黄
+    ];
+
+    // 各面を front から見せるためのキューブ回転（基準回転の逆）
+    const FACE_VIEW = {
+        front:  { x: 0,   y: 0 },
+        back:   { x: 0,   y: 180 },
+        right:  { x: 0,   y: -90 },
+        left:   { x: 0,   y: 90 },
+        top:    { x: -90, y: 0 },
+        bottom: { x: 90,  y: 0 }
+    };
+    const FACE_ORDER = ["front", "right", "back", "left", "top", "bottom"];
+    const FACE_CLASS = {
+        front: ".f-front", back: ".f-back", right: ".f-right",
+        left: ".f-left", top: ".f-top", bottom: ".f-bottom"
+    };
+
+    let diceCount = 6;          // 登録する面の数
+    let entries = [];           // { text, color }
+    let isRolling = false;
+    let spinTurns = 0;          // アニメーション用の累積回転
+
+    /* ---------- 画面遷移 ---------- */
+    function showScreen(id) {
+        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+
+    function goRegister() {
+        buildCountButtons();
+        buildInputs();
+        showScreen("registerScreen");
+    }
+
+    /* ---------- 2. 登録画面 ---------- */
+    function buildCountButtons() {
+        const row = document.getElementById("countRow");
+        row.innerHTML = "";
+        for (let i = 1; i <= 6; i++) {
+            const b = document.createElement("button");
+            b.className = "count-btn" + (i === diceCount ? " selected" : "");
+            b.textContent = i;
+            b.onclick = () => {
+                diceCount = i;
+                buildCountButtons();
+                buildInputs();
+            };
+            row.appendChild(b);
+        }
+    }
+
+    function buildInputs() {
+        const wrap = document.getElementById("inputs");
+        // 既存の入力値を保持
+        const prev = [...wrap.querySelectorAll("input")].map(i => i.value);
+        wrap.innerHTML = "";
+        for (let i = 0; i < diceCount; i++) {
+            const rowEl = document.createElement("div");
+            rowEl.className = "input-row";
+
+            const sw = document.createElement("div");
+            sw.className = "swatch";
+            sw.style.background = COLORS[i];
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.maxLength = 20;
+            input.placeholder = `${i + 1} つめの文字`;
+            input.value = prev[i] || "";
+
+            const counter = document.createElement("div");
+            counter.className = "char-count";
+            const updateCounter = () => counter.textContent = `${input.value.length}/20`;
+            input.addEventListener("input", updateCounter);
+            updateCounter();
+
+            rowEl.append(sw, input, counter);
+            wrap.appendChild(rowEl);
+        }
+        document.getElementById("regError").textContent = "";
+    }
+
+    /* ---------- 3. サイコロ画面 ---------- */
+    function goDice() {
+        const inputs = [...document.querySelectorAll("#inputs input")];
+        const err = document.getElementById("regError");
+
+        entries = [];
+        for (let i = 0; i < inputs.length; i++) {
+            const v = inputs[i].value.trim();
+            if (!v) {
+                err.textContent = `${i + 1} つめの文字を入力してください`;
+                return;
+            }
+            if (v.length > 20) {
+                err.textContent = "文字は20文字以内にしてください";
+                return;
+            }
+            entries.push({ text: v, color: COLORS[i] });
+        }
+        err.textContent = "";
+
+        assignFaces();
+        buildLegend();
+        showScreen("diceScreen");
+    }
+
+    // 6つの物理面に登録内容を割り当て（登録数<6 のときは繰り返して埋める）
+    let faceMap = {}; // faceName -> entry index
+    function assignFaces() {
+        const cube = document.getElementById("cube");
+        cube.style.transition = "none";
+        cube.style.transform = "rotateX(-20deg) rotateY(-20deg)";
+        spinTurns = 0;
+        faceMap = {};
+        FACE_ORDER.forEach((faceName, idx) => {
+            const entryIdx = idx % diceCount;
+            faceMap[faceName] = entryIdx;
+            const el = cube.querySelector(FACE_CLASS[faceName]);
+            const e = entries[entryIdx];
+            el.style.background = e.color;
+            el.innerHTML = `<span class="face-label">${escapeHtml(e.text)}</span>`;
+        });
+    }
+
+    function buildLegend() {
+        const lg = document.getElementById("legend");
+        lg.innerHTML = `<div class="legend-title">凡例</div>`;
+        entries.forEach(e => {
+            const item = document.createElement("div");
+            item.className = "legend-item";
+            item.innerHTML =
+                `<span class="legend-swatch" style="background:${e.color}"></span>` +
+                `<span class="legend-text">${escapeHtml(e.text)}</span>`;
+            lg.appendChild(item);
+        });
+    }
+
+    /* ---------- 転がす ---------- */
+    const cube = document.getElementById("cube");
+
+    function rollDice() {
+        if (isRolling) return;
+        isRolling = true;
+
+        const hint = document.getElementById("diceHint");
+        hint.classList.add("rolling");
+        cube.classList.add("rolling");
+
+        // 登録数の中からランダムに結果を決定（公平）
+        const resultEntryIdx = Math.floor(Math.random() * diceCount);
+        // その entry を持つ物理面を選ぶ
+        const candidateFaces = FACE_ORDER.filter(f => faceMap[f] === resultEntryIdx);
+        const targetFace = candidateFaces[Math.floor(Math.random() * candidateFaces.length)];
+        const view = FACE_VIEW[targetFace];
+
+        // たくさん回してから目的の面を正面で止める
+        spinTurns += 3 + Math.floor(Math.random() * 2); // 3〜4回転
+        const finalX = view.x + 360 * spinTurns;
+        const finalY = view.y + 360 * spinTurns;
+
+        // いったんアニメ用にトランジションを設定
+        requestAnimationFrame(() => {
+            cube.style.transition = "transform 2s cubic-bezier(0.25, 0.1, 0.2, 1)";
+            cube.style.transform = `rotateX(${finalX}deg) rotateY(${finalY}deg)`;
+        });
+
+        setTimeout(() => {
+            cube.classList.remove("rolling");
+            isRolling = false;
+            showResult(resultEntryIdx);
+        }, 2100);
+    }
+
+    /* ---------- 4. 結果発表 ---------- */
+    function showResult(entryIdx) {
+        const e = entries[entryIdx];
+        const rs = document.getElementById("resultScreen");
+        rs.style.background = e.color;
+        const txt = document.getElementById("resultText");
+        txt.textContent = e.text;
+        // 再アニメーションのためリフロー
+        txt.style.animation = "none";
+        void txt.offsetWidth;
+        txt.style.animation = "";
+        showScreen("resultScreen");
+    }
+
+    function rollAgain() {
+        const hint = document.getElementById("diceHint");
+        hint.classList.remove("rolling");
+        // キューブの向きはそのまま引き継いで再度サイコロ画面へ
+        cube.style.transition = "none";
+        showScreen("diceScreen");
+    }
+
+    /* ---------- ユーティリティ ---------- */
+    function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+    }
+
+    // サイコロ画面のタップで転がす
+    document.getElementById("diceScreen").addEventListener("click", rollDice);
+</script>
+</body>
+</html>

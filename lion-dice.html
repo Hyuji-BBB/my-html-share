@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ライオンサイコロ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap" rel="stylesheet">
 <style>
     * {
         margin: 0;
@@ -71,26 +74,25 @@
         background: radial-gradient(circle at 50% 30%, #2f3b54, #161b27);
         color: #fff;
     }
-    .lion {
-        font-size: 5rem;
-        line-height: 1;
-        margin-bottom: 12px;
-        filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4));
-        animation: bob 2.5s ease-in-out infinite;
-    }
     @keyframes bob {
         0%,100% { transform: translateY(0) rotate(-2deg); }
         50%     { transform: translateY(-12px) rotate(2deg); }
     }
     .title-text {
-        font-size: 2.4rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        margin-bottom: 8px;
+        font-family: "Yusei Magic", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c",
+                     "Hiragino Sans", sans-serif;
+        font-size: clamp(3.5rem, 18vw, 6rem);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: 0.04em;
+        margin-bottom: 16px;
         background: linear-gradient(90deg, #ffd166, #ff9f1c, #ffd166);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
+        -webkit-text-stroke: 2px rgba(255,255,255,0.15);
+        filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+        animation: bob 3s ease-in-out infinite;
     }
     .title-sub {
         font-size: 0.95rem;
@@ -341,16 +343,15 @@
 
 <!-- 1. タイトル画面 -->
 <section id="titleScreen" class="screen active">
-    <div class="lion">🦁</div>
-    <h1 class="title-text">ライオンサイコロ</h1>
+    <h1 class="title-text">ライオン<br>サイコロ</h1>
     <p class="title-sub">あなただけのサイコロを作ろう</p>
     <button class="btn" onclick="goRegister()">スタート</button>
 </section>
 
 <!-- 2. 文字登録画面 -->
 <section id="registerScreen" class="screen">
-    <h2 class="reg-title">文字を登録</h2>
-    <p class="reg-desc">サイコロの面に表示する文字を登録します（各20文字以内）</p>
+    <h2 class="reg-title">話題入力</h2>
+    <p class="reg-desc">サイコロの面に表示する話題を入力します（各20文字以内）</p>
 
     <div class="count-label">面の数を選んでください</div>
     <div class="count-row" id="countRow"></div>
@@ -460,7 +461,7 @@
             const input = document.createElement("input");
             input.type = "text";
             input.maxLength = 20;
-            input.placeholder = `${i + 1} つめの文字`;
+            input.placeholder = `${i + 1} つ目の話題`;
             input.value = prev[i] || "";
 
             const counter = document.createElement("div");
